@@ -3,6 +3,22 @@
   min-height: 100vh;
 }
 
+.skipLink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 8px 16px;
+  background: var(--ant-color-bg-container);
+  border-radius: var(--ant-border-radius);
+  box-shadow: var(--ant-box-shadow);
+}
+
+/* Visible only when reached with the keyboard */
+.skipLink:not(:focus) {
+  transform: translateY(-200%);
+}
+
 .root .sider {
   position: sticky;
   top: 0;
@@ -12,7 +28,6 @@
 }
 
 .logo {
-  width: 32px;
   margin: 16px 24px;
 }
 

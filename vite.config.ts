@@ -23,14 +23,5 @@ export default defineConfig({
   },
   build: {
     sourcemap: true,
-    chunkSizeWarningLimit: 600,
-    rolldownOptions: {
-      output: {
-        // Pages are split automatically because they are loaded lazily
-        codeSplitting: {
-          groups: [{ name: "vendor", test: /node_modules/ }],
-        },
-      },
-    },
   },
 });

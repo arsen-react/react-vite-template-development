@@ -66,9 +66,27 @@ Always import from the folder, for example `import { paths } from "@/config"`. T
 
 The template includes skills in `.claude/skills/` for design, accessibility and React performance. [CLAUDE.md](CLAUDE.md) tells Claude to check them before and after each code change. To run a check yourself, ask "review my UI" or "review this page for performance".
 
+## Example feature
+
+The Posts page (`/posts`) shows how to load, create and delete data. It uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/), a public test API that accepts changes but does not save them.
+
+| To learn how to | Look at |
+| --- | --- |
+| Send requests | `src/features/posts/postsApi.ts` |
+| Load data for a page | `src/pages/PostsPage/postsLoader.ts` |
+| Show data, with paging in the URL | `src/pages/PostsPage/PostsPage.tsx` |
+| Build a form with validation | `src/features/posts/CreatePostModal.tsx` |
+
+To remove it from your project:
+
+1. Delete `src/pages/PostsPage`, and the `posts` and `users` folders in `src/features`, `src/types/features` and `src/constants/features`.
+2. Remove their lines from the `index.ts` files next to those folders. If `src/features/index.ts` ends up empty, put `export {};` in it.
+3. Remove `posts` from `src/config/paths.ts`, `src/app/router.tsx` and `src/layouts/AdminLayout/navItems.tsx`.
+4. Run `pnpm typecheck`. It reports anything you missed.
+
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and set `VITE_API_URL` to your API address. Everything that starts with `VITE_` is visible in the browser, so never put secrets there.
+Copy `.env.example` to `.env.local` and set `VITE_API_URL` to your API address. Until you do, requests go to the JSONPlaceholder test API, so set it before you add a login or handle real data. Everything that starts with `VITE_` is visible in the browser, so never put secrets there.
 
 ## API and login token
 

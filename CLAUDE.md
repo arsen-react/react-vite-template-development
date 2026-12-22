@@ -27,10 +27,10 @@ React 19, TypeScript 6 (strict), Vite 8 (`@vitejs/plugin-react`), Ant Design 6, 
 - `src/app/theme.ts`: Ant Design theme
 - `src/api/`: `apiClient.ts`, the axios instance; on 401 it refreshes the token once for all waiting requests and retries each once. `tokenStorage.ts`: `getToken`, `saveToken`, `clearToken` (`localStorage`).
 - `src/config/`: `paths.ts` (route paths), `env.ts` (environment variables, typed in `src/vite-env.d.ts`)
-- `src/features/`: empty until the first feature is added
+- `src/features/`: example features `posts` (requests, `CreatePostModal`) and `users` (requests). Copy their pattern.
 - `src/types`, `src/enums`, `src/constants`: global, each split as `features/<feature>/<feature>.<kind>.ts`
 - `src/layouts/AdminLayout/`: sidebar and header; menu items are in `navItems.tsx`
-- `src/pages/`: one folder per page, with lazy loaders in `index.ts`: `HomePage`, `DashboardPage`, `NotFoundPage`, `ErrorPage`, `LoadingPage`
+- `src/pages/`: one folder per page, with lazy loaders in `index.ts`: `HomePage`, `DashboardPage`, `PostsPage` (example, with `postsLoader.ts`), `NotFoundPage`, `ErrorPage`, `LoadingPage`
 - `tsconfig.app.json` covers `src`; `tsconfig.node.json` covers `vite.config.ts`
 
 ## Project skills
@@ -64,6 +64,7 @@ If a skill disagrees with this file or `STRUCTURE.md`, the project files win.
 - Import from other folders through their index only: `@/pages`, never `@/pages/HomePage`. Use relative imports inside the same top folder. ESLint enforces this. `@/` is set in `tsconfig.app.json`.
 - Import from `react-router`, and `RouterProvider` from `react-router/dom`. `react-router-dom` is no longer used.
 - Named exports only. Every folder has an `index.ts`.
+- Load page data in a React Router loader (`<name>Loader.ts` in the page folder) and pass `request.signal` to the requests. After a change, call `revalidate()`. Do not fetch in `useEffect`.
 - Never export a lazy page from `src/pages/index.ts`, only its loader.
 - Feature code goes in `src/features/<name>/`. Put requests there as functions that use `apiClient`, not plain `axios` or `fetch`.
 - `api`, `config`, `constants`, `enums` and `types` must not import from `app`, `features`, `hooks`, `layouts` or `pages` (circular imports). `features` must not import from `app`.
@@ -76,7 +77,8 @@ If a skill disagrees with this file or `STRUCTURE.md`, the project files win.
 Remove each one when it is fixed.
 
 - Keep TypeScript on 6.0: `typescript-eslint` does not support 6.1 or newer yet. Check its peer range before upgrading.
-- The build warns that the `vendor` chunk is over 600 kB. This is not an error.
-- `package-lock.json` is a leftover from npm. Do not update it.
+- The build warns that the main file is over 500 kB. This is not an error.
+- `VITE_API_URL` defaults to the JSONPlaceholder test API, which does not save changes.
+- After adding a package, restart the dev server if a page fails with "Failed to fetch dynamically imported module".
 - The token header (`token`), refresh address (`/refreshToken`) and response (`{ token }`) (see the auth constants and types) are placeholders until there is a real backend.
 - There is no login page yet, so clearing the token does not redirect anywhere.

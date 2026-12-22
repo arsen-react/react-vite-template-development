@@ -2,16 +2,9 @@
 
 What needs to be done to make this template ready for front-end developers to start new projects from. Phases are in priority order. Tick items off as they are finished.
 
-## Phase 1: Make it work
-
-Goal: `pnpm build` and `pnpm lint` both pass on a fresh clone.
-
-- [x] Rename `src/types.d.ts` to `src/antd-theme.d.ts`. It was hiding `src/types/index.ts`, so imports from `"types"` failed.
-- [x] Remove the unused variables and imports reported by `tsc` (`api.ts`, `Button.tsx`, `AdminLayout.tsx`).
-- [x] Install the missing ESLint packages. `@eslint-react/eslint-plugin` and `eslint-plugin-import-x` replace `eslint-plugin-react` and `eslint-plugin-import`, which do not support ESLint 10.
-- [x] Fix whatever lint reports once it can run.
-
 ## Phase 2: Certificates and security
+
+**Skipped for now.**
 
 Goal: no shared private keys in the template.
 
@@ -29,8 +22,9 @@ Goal: a developer can add an endpoint and use it straight away.
 - [x] Move the API base URL to an environment variable and add `.env.example`.
 - [x] Save the new token after a refresh and use it for the retry.
 - [x] When a refresh is rejected, clear the token.
-- [ ] Redirect to login when the token is cleared (needs the login page from Phase 4).
-- [ ] Add one example endpoint.
+- [x] Add example endpoints: `posts` (list, create, delete) and `users` (list), using the JSONPlaceholder test API.
+- [x] Add a page that uses them, with paging, loading, error and empty states.
+- [ ] Redirect to login when the token is cleared. Waiting for the login page from Phase 4.
 
 ## Phase 4: Layout and routing
 
@@ -54,8 +48,9 @@ Goal: the starter pages show the patterns developers should copy.
 - [ ] Upgrade TypeScript from 6 to 7 once `typescript-eslint` supports it.
 - [x] Restructure `src` and use the current patterns of each library.
 - [x] Agree on the folder structure and describe it in `STRUCTURE.md`.
-- [ ] Keep only one lockfile: delete `package-lock.json` and use pnpm.
-- [ ] Reduce the `vendor` chunk (about 700 kB, 225 kB gzipped), which is over the 600 kB warning limit.
+- [x] Keep only one lockfile: delete `package-lock.json` and use pnpm.
+- [x] Split packages by page, so a page's own components, such as the table, are downloaded only with that page.
+- [ ] Reduce the main file (about 710 kB, 230 kB gzipped), which is over the 500 kB warning limit. It is mostly Ant Design and React.
 
 ## Phase 6: Team workflow
 

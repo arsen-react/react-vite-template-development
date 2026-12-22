@@ -1,9 +1,10 @@
 import { Button, Result } from "antd";
-import { useNavigate } from "react-router";
+import { useHref, useLinkClickHandler } from "react-router";
 import { paths } from "@/config";
 
 export function NotFoundPage() {
-  const navigate = useNavigate();
+  const homeHref = useHref(paths.home);
+  const openHome = useLinkClickHandler<HTMLElement>(paths.home);
 
   return (
     <Result
@@ -11,7 +12,7 @@ export function NotFoundPage() {
       title="Page not found"
       subTitle="Check the address, or go back to the home page."
       extra={
-        <Button type="primary" onClick={() => void navigate(paths.home)}>
+        <Button type="primary" href={homeHref} onClick={openHome}>
           Go to home page
         </Button>
       }

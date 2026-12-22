@@ -1,6 +1,9 @@
 import { Button, Result } from "antd";
+import { useRouteError } from "react-router";
 
 export function ErrorPage() {
+  const error = useRouteError();
+
   return (
     <Result
       status="error"
@@ -11,6 +14,9 @@ export function ErrorPage() {
           Reload page
         </Button>
       }
-    />
+    >
+      {/* Shown to developers only */}
+      {import.meta.env.DEV ? String(error) : null}
+    </Result>
   );
 }

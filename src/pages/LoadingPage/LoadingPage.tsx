@@ -1,5 +1,5 @@
 import { Spin } from "antd";
 
 export function LoadingPage() {
-  return <Spin fullscreen description="Loading" />;
+  return <Spin fullscreen description="Loading…" />;
 }

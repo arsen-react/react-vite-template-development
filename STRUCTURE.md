@@ -35,13 +35,20 @@ src/
     HomePage/
       HomePage.tsx
       index.ts
+    PostsPage/                  Example page that loads data
+      PostsPage.tsx
+      PostsPage.module.css
+      postsLoader.ts
+      index.ts
   features/
     index.ts
-    users/                      Example, see "Adding a feature"
-      usersApi.ts
+    posts/                      Example feature
+      postsApi.ts
+      CreatePostModal.tsx
       index.ts
   types/
     index.ts
+    api/                        Types shared by all API requests
     features/
       auth/
         auth.types.ts
@@ -72,6 +79,7 @@ Create `src/components/` when you have the first component that several features
 | An API address or other fixed value | `src/constants/features/<feature>/<feature>.constants.ts` |
 | API requests, hooks or a component for one feature | `src/features/<feature>/` |
 | A page | `src/pages/<Name>Page/` |
+| The data a page needs | `src/pages/<Name>Page/<name>Loader.ts` |
 | A route path | `src/config/paths.ts` |
 
 The props type of a component can stay in the component's own file.
@@ -86,62 +94,56 @@ Imports go from left to right only. `api` must never import from `features`: fea
 
 ## Adding a feature
 
-Example: `users`.
+`src/features/posts` is a working example. The steps below add another one, `comments`.
 
-1. Types, in `src/types/features/users/users.types.ts`:
+1. Types, in `src/types/features/comments/comments.types.ts`:
 
    ```ts
-   export interface User {
+   export interface Comment {
      id: number;
+     postId: number;
      name: string;
-     role: UserRole;
+     body: string;
    }
    ```
 
-   Import the enum at the top with `import type { UserRole } from "@/enums";`.
-
-2. Enums, in `src/enums/features/users/users.enums.ts`:
+2. API addresses, in `src/constants/features/comments/comments.constants.ts`:
 
    ```ts
-   export enum UserRole {
-     Admin = "admin",
-     Member = "member",
-   }
-   ```
-
-3. API addresses, in `src/constants/features/users/users.constants.ts`:
-
-   ```ts
-   export const USERS_API = {
-     list: "/users",
+   export const COMMENTS_API = {
+     list: "/comments",
    } as const;
    ```
 
-4. The feature, in `src/features/users/usersApi.ts`:
+3. The feature, in `src/features/comments/commentsApi.ts`:
 
    ```ts
    import { apiClient } from "@/api";
-   import { USERS_API } from "@/constants";
-   import type { User } from "@/types";
+   import { COMMENTS_API } from "@/constants";
+   import type { Comment } from "@/types";
 
-   export async function getUsers() {
-     const { data } = await apiClient.get<User[]>(USERS_API.list);
+   export async function getComments(postId: number, signal?: AbortSignal) {
+     const { data } = await apiClient.get<Comment[]>(COMMENTS_API.list, {
+       params: { postId },
+       signal,
+     });
      return data;
    }
    ```
 
-5. Add an `index.ts` to each new `users` folder:
+4. Add an `index.ts` to each new `comments` folder:
 
    | File | Content |
    | --- | --- |
-   | `src/types/features/users/index.ts` | `export * from "./users.types";` |
-   | `src/enums/features/users/index.ts` | `export * from "./users.enums";` |
-   | `src/constants/features/users/index.ts` | `export * from "./users.constants";` |
-   | `src/features/users/index.ts` | `export { getUsers } from "./usersApi";` |
+   | `src/types/features/comments/index.ts` | `export * from "./comments.types";` |
+   | `src/constants/features/comments/index.ts` | `export * from "./comments.constants";` |
+   | `src/features/comments/index.ts` | `export { getComments } from "./commentsApi";` |
 
-6. Add `export * from "./users";` to the `index.ts` one level up, in all four places: `src/types/features`, `src/enums/features`, `src/constants/features` and `src/features`.
+5. Add `export * from "./comments";` to the `index.ts` one level up, in all three places: `src/types/features`, `src/constants/features` and `src/features`.
 
-Now any page can use it: `import { getUsers } from "@/features";`.
+If the feature needs an enum, add it the same way in `src/enums/features/comments/comments.enums.ts`.
+
+Now any page can use it: `import { getComments } from "@/features";`.
 
 ## Adding a page
 
@@ -164,6 +166,13 @@ Example: `ProfilePage`.
    ```
 
 6. To show it in the sidebar, add it to `src/layouts/AdminLayout/navItems.tsx`.
+
+If the page needs data, add a loader next to it and use it in the route. React Router then shows the loading state, cancels old requests and shows the error page if a request fails. Copy `src/pages/PostsPage`:
+
+- `postsLoader.ts` gets the data.
+- `PostsPage.tsx` reads it with `useLoaderData`, and calls `revalidate()` after a change.
+- `src/pages/index.ts` exports `loadPostsLoader` next to `loadPostsPage`.
+- The route uses both: `lazy: { Component: loadPostsPage, loader: loadPostsLoader }`.
 
 ## Comments
 

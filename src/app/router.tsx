@@ -7,6 +7,8 @@ import {
   loadHomePage,
   LoadingPage,
   loadNotFoundPage,
+  loadPostsLoader,
+  loadPostsPage,
 } from "@/pages";
 
 export const router = createBrowserRouter([
@@ -18,7 +20,17 @@ export const router = createBrowserRouter([
       {
         Component: AdminLayout,
         children: [
-          { path: paths.dashboard, lazy: { Component: loadDashboardPage } },
+          {
+            // Keeps the sidebar visible when a page fails
+            ErrorBoundary: ErrorPage,
+            children: [
+              { path: paths.dashboard, lazy: { Component: loadDashboardPage } },
+              {
+                path: paths.posts,
+                lazy: { Component: loadPostsPage, loader: loadPostsLoader },
+              },
+            ],
+          },
         ],
       },
       { path: "*", lazy: { Component: loadNotFoundPage } },
