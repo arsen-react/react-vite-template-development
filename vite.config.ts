@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     react(),
     checker({
-      typescript: true,
+      typescript: { buildMode: true },
       eslint: {
         useFlatConfig: true,
         lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
@@ -18,7 +18,7 @@ export default defineConfig({
     }),
   ],
   resolve: {
-    // Absolute imports from src, configured by `paths` in tsconfig.json
+    // Imports starting with @/, configured in tsconfig.app.json
     tsconfigPaths: true,
   },
   build: {

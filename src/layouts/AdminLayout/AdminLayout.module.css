@@ -1,0 +1,30 @@
+/* The --ant-* variables come from the Ant Design theme in src/app/theme.ts */
+.root {
+  min-height: 100vh;
+}
+
+.root .sider {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-inline-end: 1px solid var(--ant-color-border-secondary);
+}
+
+.logo {
+  width: 32px;
+  margin: 16px 24px;
+}
+
+.root .header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-inline: 16px;
+  background: var(--ant-color-bg-container);
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.content {
+  padding: 24px;
+}

@@ -4,7 +4,7 @@ What needs to be done to make this template ready for front-end developers to st
 
 ## Phase 1: Make it work
 
-Goal: `npm run build` and `npm run lint` both pass on a fresh clone.
+Goal: `pnpm build` and `pnpm lint` both pass on a fresh clone.
 
 - [x] Rename `src/types.d.ts` to `src/antd-theme.d.ts`. It was hiding `src/types/index.ts`, so imports from `"types"` failed.
 - [x] Remove the unused variables and imports reported by `tsc` (`api.ts`, `Button.tsx`, `AdminLayout.tsx`).
@@ -25,21 +25,22 @@ Goal: no shared private keys in the template.
 
 Goal: a developer can add an endpoint and use it straight away.
 
-- [ ] Register the API reducer and middleware in `src/store/store.ts`.
-- [ ] Move the API base URL to an environment variable and add `.env.example`.
-- [ ] Save the new token after a refresh. The retry currently sends the old one.
-- [ ] When a refresh fails, clear the token and redirect to login.
-- [ ] Add one example endpoint and one example Redux slice.
+- [x] Replace Redux and RTK Query with an axios client (`src/api/apiClient.ts`).
+- [x] Move the API base URL to an environment variable and add `.env.example`.
+- [x] Save the new token after a refresh and use it for the retry.
+- [x] When a refresh is rejected, clear the token.
+- [ ] Redirect to login when the token is cleared (needs the login page from Phase 4).
+- [ ] Add one example endpoint.
 
 ## Phase 4: Layout and routing
 
 Goal: the starter pages show the patterns developers should copy.
 
-- [ ] Stop the fixed header from covering page content.
-- [ ] Connect the sidebar menu to real routes and highlight the active one.
-- [ ] Add a 404 page and a route error page.
+- [x] Stop the fixed header from covering page content.
+- [x] Connect the sidebar menu to real routes and highlight the active one.
+- [x] Add a 404 page and a route error page.
 - [ ] Add a login page and protected routes.
-- [ ] Replace the placeholder `Button` component with a real example.
+- [x] Remove the placeholder `Button` component.
 - [ ] Replace the default page title, favicon and logo.
 
 ## Phase 5: Dependencies and config
@@ -51,7 +52,10 @@ Goal: the starter pages show the patterns developers should copy.
 - [ ] Decide whether production builds should publish source maps. They are currently on.
 - [x] Upgrade all packages to their latest major versions (December 2026).
 - [ ] Upgrade TypeScript from 6 to 7 once `typescript-eslint` supports it.
-- [ ] Reduce the `vendor` chunk (about 670 kB, 218 kB gzipped), which is over the 600 kB warning limit.
+- [x] Restructure `src` and use the current patterns of each library.
+- [x] Agree on the folder structure and describe it in `STRUCTURE.md`.
+- [ ] Keep only one lockfile: delete `package-lock.json` and use pnpm.
+- [ ] Reduce the `vendor` chunk (about 700 kB, 225 kB gzipped), which is over the 600 kB warning limit.
 
 ## Phase 6: Team workflow
 
@@ -62,5 +66,6 @@ Goal: the starter pages show the patterns developers should copy.
 
 ## Open decisions
 
+- Do projects need a state library (such as Zustand) or request caching (such as TanStack Query)? Neither is installed.
 - Is the admin layout part of every project, or an optional example?
 - Do projects need translations (i18n) or a dark theme from the start?

@@ -9,6 +9,12 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
+// See STRUCTURE.md
+const indexImportsOnly = {
+  regex: "^@/[^/]+/",
+  message: 'Import from the folder index instead, for example "@/pages".',
+};
+
 export default defineConfig([
   globalIgnores(["dist"]),
   {
@@ -38,7 +44,25 @@ export default defineConfig([
       // Unused code is reported by TypeScript (noUnusedLocals, noUnusedParameters)
       "@typescript-eslint/no-unused-vars": "off",
       "react-hooks/exhaustive-deps": "off",
-      "import-x/no-cycle": ["error", { maxDepth: 1, ignoreExternal: true }],
+      "import-x/no-cycle": ["error", { ignoreExternal: true }],
+      "no-restricted-imports": ["error", { patterns: [indexImportsOnly] }],
+    },
+  },
+  {
+    files: ["src/{api,config,constants,enums,types}/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            indexImportsOnly,
+            {
+              regex: "^@/(app|features|hooks|layouts|pages)$",
+              message: "Shared folders must not import from the app or features.",
+            },
+          ],
+        },
+      ],
     },
   },
 ]);
