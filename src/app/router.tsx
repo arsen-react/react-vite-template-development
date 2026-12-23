@@ -6,6 +6,7 @@ import {
   loadDashboardPage,
   loadHomePage,
   LoadingPage,
+  loadLoginPage,
   loadNotFoundPage,
   loadPostsLoader,
   loadPostsPage,
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
     HydrateFallback: LoadingPage,
     children: [
       { path: paths.home, lazy: { Component: loadHomePage } },
+      { path: paths.login, lazy: { Component: loadLoginPage } },
       {
         Component: AdminLayout,
         children: [

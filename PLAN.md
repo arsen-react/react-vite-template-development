@@ -24,7 +24,7 @@ Goal: a developer can add an endpoint and use it straight away.
 - [x] When a refresh is rejected, clear the token.
 - [x] Add example endpoints: `posts` (list, create, delete) and `users` (list), using the JSONPlaceholder test API.
 - [x] Add a page that uses them, with paging, loading, error and empty states.
-- [ ] Redirect to login when the token is cleared. Waiting for the login page from Phase 4.
+- [ ] Redirect to login when the token is cleared. The login page exists now; do this together with protected routes (Phase 4).
 
 ## Phase 4: Layout and routing
 
@@ -33,9 +33,12 @@ Goal: the starter pages show the patterns developers should copy.
 - [x] Stop the fixed header from covering page content.
 - [x] Connect the sidebar menu to real routes and highlight the active one.
 - [x] Add a 404 page and a route error page.
-- [ ] Add a login page and protected routes.
+- [x] Add a login page. There is no backend yet, so it saves a fake token; the request is in `src/features/auth/authApi.ts`.
+- [ ] Add protected routes. Skipped for now.
+- [ ] Add a link to the login page and a log out button. Neither exists yet.
 - [x] Remove the placeholder `Button` component.
-- [ ] Replace the default page title, favicon and logo.
+- [x] Replace the default page title, favicon and logo with neutral placeholders.
+- [x] Choose a darker brand green in `src/app/theme.ts`: `#4F7212`, 5.6:1 contrast with white.
 
 ## Phase 5: Dependencies and config
 
@@ -51,6 +54,7 @@ Goal: the starter pages show the patterns developers should copy.
 - [x] Keep only one lockfile: delete `package-lock.json` and use pnpm.
 - [x] Split packages by page, so a page's own components, such as the table, are downloaded only with that page.
 - [ ] Reduce the main file (about 710 kB, 230 kB gzipped), which is over the 500 kB warning limit. It is mostly Ant Design and React.
+- [ ] Stop pages from downloading features they do not use. All features are built into one file (about 229 kB, 78 kB gzipped), so the login page also downloads the posts code.
 
 ## Phase 6: Team workflow
 

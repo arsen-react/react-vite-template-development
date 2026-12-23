@@ -23,14 +23,15 @@ React 19, TypeScript 6 (strict), Vite 8 (`@vitejs/plugin-react`), Ant Design 6, 
 
 - `src/main.tsx`: entry, renders `App`
 - `src/app/App.tsx`: providers (Ant Design `ConfigProvider` and `App`, router)
-- `src/app/router.tsx`: all routes, with lazy pages, 404 and error page. Dashboard is inside `AdminLayout`; Home is not.
-- `src/app/theme.ts`: Ant Design theme
+- `src/app/router.tsx`: all routes, with lazy pages, 404 and error page. Dashboard and Posts are inside `AdminLayout`, with their own error boundary so the sidebar stays; Home and Login are not. No route is protected.
+- `src/app/theme.ts`: Ant Design theme: the brand green and its two light tints, set by hand because the derived ones are grey
 - `src/api/`: `apiClient.ts`, the axios instance; on 401 it refreshes the token once for all waiting requests and retries each once. `tokenStorage.ts`: `getToken`, `saveToken`, `clearToken` (`localStorage`).
 - `src/config/`: `paths.ts` (route paths), `env.ts` (environment variables, typed in `src/vite-env.d.ts`)
-- `src/features/`: example features `posts` (requests, `CreatePostModal`) and `users` (requests). Copy their pattern.
+- `src/features/`: example features `posts` (requests, `CreatePostModal`) and `users` (requests). Copy their pattern. `auth` has `LoginForm` and the login request.
 - `src/types`, `src/enums`, `src/constants`: global, each split as `features/<feature>/<feature>.<kind>.ts`
 - `src/layouts/AdminLayout/`: sidebar and header; menu items are in `navItems.tsx`
-- `src/pages/`: one folder per page, with lazy loaders in `index.ts`: `HomePage`, `DashboardPage`, `PostsPage` (example, with `postsLoader.ts`), `NotFoundPage`, `ErrorPage`, `LoadingPage`
+- `src/pages/`: one folder per page, with lazy loaders in `index.ts`: `HomePage`, `LoginPage`, `DashboardPage`, `PostsPage` (example, with `postsLoader.ts`), `NotFoundPage`, `ErrorPage`, `LoadingPage`
+- `public/logo.svg`: placeholder logo, also the favicon. The app name is only in `<title>` in `index.html`.
 - `tsconfig.app.json` covers `src`; `tsconfig.node.json` covers `vite.config.ts`
 
 ## Project skills
@@ -78,7 +79,9 @@ Remove each one when it is fixed.
 
 - Keep TypeScript on 6.0: `typescript-eslint` does not support 6.1 or newer yet. Check its peer range before upgrading.
 - The build warns that the main file is over 500 kB. This is not an error.
+- All features are built into one file, so opening any page that uses a feature downloads all of them (see `PLAN.md`, Phase 5).
 - `VITE_API_URL` defaults to the JSONPlaceholder test API, which does not save changes.
 - After adding a package, restart the dev server if a page fails with "Failed to fetch dynamically imported module".
 - The token header (`token`), refresh address (`/refreshToken`) and response (`{ token }`) (see the auth constants and types) are placeholders until there is a real backend.
-- There is no login page yet, so clearing the token does not redirect anywhere.
+- The login is fake: `requestLogin` in `src/features/auth/authApi.ts` accepts any valid email with any password and returns a fixed token.
+- Routes are not protected, and clearing the token does not redirect to `/login`.

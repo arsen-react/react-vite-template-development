@@ -1,0 +1,16 @@
+.root {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 360px;
+}
+
+.title {
+  margin-block: 24px;
+}

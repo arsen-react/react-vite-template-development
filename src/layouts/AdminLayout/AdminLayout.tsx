@@ -28,7 +28,7 @@ export function AdminLayout() {
       >
         <img
           className={styles.logo}
-          src="/vite.svg"
+          src="/logo.svg"
           alt="Logo"
           width={32}
           height={32}

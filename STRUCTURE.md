@@ -42,6 +42,10 @@ src/
       index.ts
   features/
     index.ts
+    auth/                       Login form and request
+      authApi.ts
+      LoginForm.tsx
+      index.ts
     posts/                      Example feature
       postsApi.ts
       CreatePostModal.tsx

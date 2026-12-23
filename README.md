@@ -80,25 +80,28 @@ The Posts page (`/posts`) shows how to load, create and delete data. It uses [JS
 To remove it from your project:
 
 1. Delete `src/pages/PostsPage`, and the `posts` and `users` folders in `src/features`, `src/types/features` and `src/constants/features`.
-2. Remove their lines from the `index.ts` files next to those folders. If `src/features/index.ts` ends up empty, put `export {};` in it.
+2. Remove their lines from the `index.ts` files next to those folders.
 3. Remove `posts` from `src/config/paths.ts`, `src/app/router.tsx` and `src/layouts/AdminLayout/navItems.tsx`.
 4. Run `pnpm typecheck`. It reports anything you missed.
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and set `VITE_API_URL` to your API address. Until you do, requests go to the JSONPlaceholder test API, so set it before you add a login or handle real data. Everything that starts with `VITE_` is visible in the browser, so never put secrets there.
+Copy `.env.example` to `.env.local` and set `VITE_API_URL` to your API address. Until you do, requests go to the JSONPlaceholder test API, so set it before you connect the login or handle real data. Everything that starts with `VITE_` is visible in the browser, so never put secrets there.
 
 ## API and login token
 
 Use `apiClient` from `@/api` for every request. Requests send the saved token automatically. When the API answers 401, the token is refreshed once and the request is sent again. The header name and refresh address are in `src/constants/features/auth/auth.constants.ts`, and the response format is in `src/types/features/auth/auth.types.ts`. Change them to match your backend.
 
-After a login, save the token with `saveToken(token)`. To log out, use `clearToken()`. Both come from `@/api`, and the token is kept in `localStorage`.
+The login page is at `/login`. Its login is fake: it accepts any valid email with any password, sends nothing and saves a fixed token. To connect your backend, replace `requestLogin` in `src/features/auth/authApi.ts` with a real request, and change the login types in `src/types/features/auth/auth.types.ts` if needed.
+
+Pages are not protected yet, so they open without a login. To log out, use `clearToken()` from `@/api`. The token is kept in `localStorage`.
 
 ## Starting a new project from this template
 
 1. Copy the template into a new folder or repository.
 2. Change `name` in `package.json` and `<title>` in `index.html`.
 3. Set your API address in `.env.local`, and the token settings in `src/constants/features/auth/auth.constants.ts`.
-4. Set your brand colours in `src/app/theme.ts`.
-5. Replace the logo and favicon, `public/vite.svg`.
-6. Rewrite this README for your project.
+4. Set your brand colours in `src/app/theme.ts`: the main colour and its two light tints. Check that text is readable on them, for example in the selected menu item.
+5. Replace the logo and favicon, `public/logo.svg`.
+6. Connect the login to your backend (see [API and login token](#api-and-login-token)).
+7. Rewrite this README for your project.
