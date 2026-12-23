@@ -1,5 +1,6 @@
 import { Alert, Button, Form, Input } from "antd";
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import type { LoginRequest } from "@/types";
 import { login } from "./authApi";
 
@@ -8,6 +9,7 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ onLoggedIn }: LoginFormProps) {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -35,13 +37,14 @@ export function LoginForm({ onLoggedIn }: LoginFormProps) {
     >
       <Form.Item
         name="email"
-        label="Email"
+        label={t("login.email")}
+        // <Trans> also updates visible errors when the language changes
         validateTrigger="onBlur"
         rules={[
-          { required: true, message: "Enter your email" },
+          { required: true, message: <Trans i18nKey="login.emailRequired" /> },
           {
             type: "email",
-            message: "Enter a valid email, such as name@example.com",
+            message: <Trans i18nKey="login.emailInvalid" />,
           },
         ]}
       >
@@ -54,22 +57,23 @@ export function LoginForm({ onLoggedIn }: LoginFormProps) {
       </Form.Item>
       <Form.Item
         name="password"
-        label="Password"
-        rules={[{ required: true, message: "Enter your password" }]}
+        label={t("login.password")}
+        rules={[
+          {
+            required: true,
+            message: <Trans i18nKey="login.passwordRequired" />,
+          },
+        ]}
       >
         <Input.Password name="password" autoComplete="current-password" />
       </Form.Item>
       {failed ? (
         <Form.Item>
-          <Alert
-            type="error"
-            showIcon
-            title="Login failed. Check your email and password, then try again."
-          />
+          <Alert type="error" showIcon title={t("login.failed")} />
         </Form.Item>
       ) : null}
       <Button type="primary" htmlType="submit" block loading={loading}>
-        Log in
+        {t("login.submit")}
       </Button>
     </Form>
   );

@@ -1,9 +1,17 @@
 .root {
   display: grid;
+  grid-template-rows: auto 1fr;
   align-items: center;
   justify-items: center;
   min-height: 100dvh;
-  padding: 24px;
+  padding: 16px 24px 24px;
+  background: var(--ant-color-bg-container);
+}
+
+.settings {
+  display: flex;
+  gap: 8px;
+  justify-self: end;
 }
 
 .panel {

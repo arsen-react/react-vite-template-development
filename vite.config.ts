@@ -1,6 +1,6 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
 import checker from "vite-plugin-checker";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [
@@ -22,6 +22,22 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   build: {
-    sourcemap: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              // Stays in the browser cache when only app code changes
+              name: "react",
+              test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/setupTests.ts",
   },
 });

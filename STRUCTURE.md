@@ -25,10 +25,15 @@ Inside the same top folder, use a relative import such as `./tokenStorage`. Impo
 ```text
 src/
   main.tsx                      Entry point
+  setupTests.ts                 Runs before each test file
   app/                          Providers, router, theme
   api/                          axios client and token refresh
   config/                       Route paths and environment variables
+  i18n/                         Translations
+    i18n.ts
+    locales/                    One JSON file per language
   layouts/
+    index.ts                    Layout loaders, like pages/index.ts
     AdminLayout/
   pages/
     index.ts
@@ -45,7 +50,9 @@ src/
     auth/                       Login form and request
       authApi.ts
       LoginForm.tsx
+      LoginForm.test.tsx        Example test
       index.ts
+    settings/                   Theme and language switches
     posts/                      Example feature
       postsApi.ts
       CreatePostModal.tsx
@@ -85,16 +92,18 @@ Create `src/components/` when you have the first component that several features
 | A page | `src/pages/<Name>Page/` |
 | The data a page needs | `src/pages/<Name>Page/<name>Loader.ts` |
 | A route path | `src/config/paths.ts` |
+| Text the user sees | Every file in `src/i18n/locales/` |
+| A test | Next to the file it tests, as `<file>.test.ts` or `.test.tsx` |
 
 The props type of a component can stay in the component's own file.
 
 ## Who can import what
 
 ```text
-app  ->  layouts, pages  ->  features  ->  api  ->  config, constants, enums, types
+app  ->  layouts, pages  ->  features  ->  api  ->  config, constants, enums, i18n, types
 ```
 
-Imports go from left to right only. `api` must never import from `features`: features import `api`, so it would be a circular import. ESLint checks this for `api`, `config`, `constants`, `enums` and `types`.
+Imports go from left to right only. `api` must never import from `features`: features import `api`, so it would be a circular import. ESLint checks this for `api`, `config`, `constants`, `enums`, `i18n` and `types`.
 
 ## Adding a feature
 
@@ -169,7 +178,7 @@ Example: `ProfilePage`.
    { path: paths.profile, lazy: { Component: loadProfilePage } },
    ```
 
-6. To show it in the sidebar, add it to `src/layouts/AdminLayout/navItems.tsx`.
+6. To show it in the sidebar, add it to `src/layouts/AdminLayout/navItems.tsx`, and its label to the `nav` group in `src/i18n/locales`.
 
 If the page needs data, add a loader next to it and use it in the route. React Router then shows the loading state, cancels old requests and shows the error page if a request fails. Copy `src/pages/PostsPage`:
 
@@ -177,6 +186,36 @@ If the page needs data, add a loader next to it and use it in the route. React R
 - `PostsPage.tsx` reads it with `useLoaderData`, and calls `revalidate()` after a change.
 - `src/pages/index.ts` exports `loadPostsLoader` next to `loadPostsPage`.
 - The route uses both: `lazy: { Component: loadPostsPage, loader: loadPostsLoader }`.
+
+## Texts and languages
+
+Do not write visible text in a component. Add it to every file in `src/i18n/locales`, then use its key:
+
+```tsx
+const { t } = useTranslation();
+
+return <h1>{t("posts.title")}</h1>;
+```
+
+TypeScript reports a key that does not exist, or that is missing in one of the languages.
+
+To add a language, for example French:
+
+1. Copy `src/i18n/locales/en.json` to `fr.json` and translate it.
+2. Add `French = "fr"` to `Language` in `src/enums/features/settings/settings.enums.ts`.
+3. Run `pnpm typecheck`. It shows the three places to add it: `i18n.ts`, `LANGUAGE_NAMES` and `App.tsx`.
+
+## Tests
+
+Copy `src/features/auth/LoginForm.test.tsx`. Test what the user sees and does, not how the component works inside:
+
+- Find elements by label, role or text, such as `getByLabelText("Email")`.
+- Replace the feature's requests with `vi.mock("./authApi")`, so a test never calls a real API.
+- Do not export tests from an `index.ts`.
+
+## Files imported only for their effect
+
+Some files export nothing and only run code, for example `import "./setup"`. Add such a file to `sideEffects` in `package.json`. Otherwise it works in development, but the production build leaves it out. CSS files are already on the list.
 
 ## Comments
 
@@ -197,7 +236,7 @@ clearToken();
 ## Before and after a change
 
 1. **Before:** read the rules here. With Claude Code, the matching project skills are checked too (see `CLAUDE.md`).
-2. **After:** run `pnpm typecheck` and `pnpm lint`, and check the change against the same rules and skills.
+2. **After:** run `pnpm format`, `pnpm typecheck`, `pnpm lint` and `pnpm test`, and check the change against the same rules and skills.
 
 ## Names
 
