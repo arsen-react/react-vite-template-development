@@ -27,6 +27,11 @@
   border-inline-end: 1px solid var(--ant-color-border-secondary);
 }
 
+/* The sidebar already has a border */
+.sider .menu.menu {
+  border-inline-end: 0;
+}
+
 .logo {
   margin: 16px 24px;
 }
@@ -35,9 +40,17 @@
   position: sticky;
   top: 0;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding-inline: 16px;
   background: var(--ant-color-bg-container);
   border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.settings {
+  display: flex;
+  gap: 8px;
 }
 
 .content {

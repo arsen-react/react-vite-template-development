@@ -1,3 +1,7 @@
+import { useTranslation } from "react-i18next";
+
 export function HomePage() {
-  return <h1>Home</h1>;
+  const { t } = useTranslation();
+
+  return <h1>{t("nav.home")}</h1>;
 }

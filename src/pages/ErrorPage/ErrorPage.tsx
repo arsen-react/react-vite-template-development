@@ -1,17 +1,19 @@
 import { Button, Result } from "antd";
+import { useTranslation } from "react-i18next";
 import { useRouteError } from "react-router";
 
 export function ErrorPage() {
   const error = useRouteError();
+  const { t } = useTranslation();
 
   return (
     <Result
       status="error"
-      title="This page could not be loaded"
-      subTitle="Reload the page to try again."
+      title={t("status.errorTitle")}
+      subTitle={t("status.errorHint")}
       extra={
         <Button type="primary" onClick={() => window.location.reload()}>
-          Reload page
+          {t("status.reload")}
         </Button>
       }
     >

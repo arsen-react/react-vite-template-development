@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router";
 import { paths } from "@/config";
-import { AdminLayout } from "@/layouts";
+import { loadAdminLayout } from "@/layouts";
 import {
   ErrorPage,
   loadDashboardPage,
@@ -17,15 +17,15 @@ export const router = createBrowserRouter([
     ErrorBoundary: ErrorPage,
     HydrateFallback: LoadingPage,
     children: [
-      { path: paths.home, lazy: { Component: loadHomePage } },
       { path: paths.login, lazy: { Component: loadLoginPage } },
       {
-        Component: AdminLayout,
+        lazy: { Component: loadAdminLayout },
         children: [
           {
             // Keeps the sidebar visible when a page fails
             ErrorBoundary: ErrorPage,
             children: [
+              { path: paths.home, lazy: { Component: loadHomePage } },
               { path: paths.dashboard, lazy: { Component: loadDashboardPage } },
               {
                 path: paths.posts,

@@ -1,5 +1,6 @@
 import { App, Form, Input, Modal, Select } from "antd";
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { NewPost, User } from "@/types";
 import { createPost } from "./postsApi";
 
@@ -16,6 +17,7 @@ export function CreatePostModal({
   onClose,
   onCreated,
 }: CreatePostModalProps) {
+  const { t } = useTranslation();
   const { message } = App.useApp();
   const formId = useId();
   const [saving, setSaving] = useState(false);
@@ -24,10 +26,10 @@ export function CreatePostModal({
     setSaving(true);
     try {
       await createPost(values);
-      message.success("Post created");
+      message.success(t("posts.created"));
       onCreated();
     } catch {
-      message.error("The post was not created. Try again.");
+      message.error(t("posts.createFailed"));
     } finally {
       setSaving(false);
     }
@@ -35,9 +37,9 @@ export function CreatePostModal({
 
   return (
     <Modal
-      title="Create post"
+      title={t("posts.create")}
       open={open}
-      okText="Create post"
+      okText={t("posts.create")}
       okButtonProps={{ htmlType: "submit", form: formId }}
       confirmLoading={saving}
       mask={{ closable: false }}
@@ -53,8 +55,8 @@ export function CreatePostModal({
       >
         <Form.Item
           name="userId"
-          label="Author"
-          rules={[{ required: true, message: "Choose an author" }]}
+          label={t("posts.author")}
+          rules={[{ required: true, message: t("posts.authorRequired") }]}
         >
           <Select
             options={users.map(({ id, name }) => ({ value: id, label: name }))}
@@ -62,17 +64,27 @@ export function CreatePostModal({
         </Form.Item>
         <Form.Item
           name="title"
-          label="Title"
+          label={t("posts.postTitle")}
           rules={[
-            { required: true, whitespace: true, message: "Enter a title" },
+            {
+              required: true,
+              whitespace: true,
+              message: t("posts.postTitleRequired"),
+            },
           ]}
         >
           <Input />
         </Form.Item>
         <Form.Item
           name="body"
-          label="Text"
-          rules={[{ required: true, whitespace: true, message: "Enter text" }]}
+          label={t("posts.text")}
+          rules={[
+            {
+              required: true,
+              whitespace: true,
+              message: t("posts.textRequired"),
+            },
+          ]}
         >
           <Input.TextArea rows={4} />
         </Form.Item>

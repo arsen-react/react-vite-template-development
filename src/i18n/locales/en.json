@@ -1,0 +1,59 @@
+{
+  "nav": {
+    "main": "Main",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "posts": "Posts",
+    "skipToContent": "Skip to content",
+    "expandMenu": "Expand menu",
+    "collapseMenu": "Collapse menu",
+    "logo": "Logo"
+  },
+  "settings": {
+    "language": "Language: {{name}}",
+    "useDarkTheme": "Switch to dark theme",
+    "useLightTheme": "Switch to light theme"
+  },
+  "login": {
+    "title": "Log in",
+    "submit": "Log in",
+    "email": "Email",
+    "emailRequired": "Enter your email",
+    "emailInvalid": "Enter a valid email, such as name@example.com",
+    "password": "Password",
+    "passwordRequired": "Enter your password",
+    "failed": "Login failed. Check your email and password, then try again."
+  },
+  "posts": {
+    "title": "Posts",
+    "testApiNotice": "This page uses a test API. It accepts new and deleted posts, but does not save them.",
+    "empty": "No posts yet",
+    "columnTitle": "Title",
+    "columnAuthor": "Author",
+    "columnActions": "Actions",
+    "unknownAuthor": "Unknown",
+    "create": "Create post",
+    "created": "Post created",
+    "createFailed": "The post was not created. Try again.",
+    "delete": "Delete",
+    "deletePost": "Delete {{title}}",
+    "deleteConfirm": "Delete this post?",
+    "deleted": "Post deleted",
+    "deleteFailed": "The post was not deleted. Try again.",
+    "author": "Author",
+    "authorRequired": "Choose an author",
+    "postTitle": "Title",
+    "postTitleRequired": "Enter a title",
+    "text": "Text",
+    "textRequired": "Enter text"
+  },
+  "status": {
+    "loading": "Loading…",
+    "errorTitle": "This page could not be loaded",
+    "errorHint": "Reload the page to try again.",
+    "reload": "Reload page",
+    "notFoundTitle": "Page not found",
+    "notFoundHint": "Check the address, or go back to the home page.",
+    "goHome": "Go to home page"
+  }
+}

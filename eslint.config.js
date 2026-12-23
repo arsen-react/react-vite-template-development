@@ -49,7 +49,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["src/{api,config,constants,enums,types}/**"],
+    files: ["src/{api,config,constants,enums,i18n,types}/**"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -58,7 +58,8 @@ export default defineConfig([
             indexImportsOnly,
             {
               regex: "^@/(app|features|hooks|layouts|pages)$",
-              message: "Shared folders must not import from the app or features.",
+              message:
+                "Shared folders must not import from the app or features.",
             },
           ],
         },

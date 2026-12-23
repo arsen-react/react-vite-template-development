@@ -9,11 +9,33 @@ html {
   /* Keeps focused items below the 64px sticky header */
   scroll-padding-top: 64px;
 }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #141414;
+}
+html[data-theme-switching] *,
+html[data-theme-switching] *::after,
+html[data-theme-switching] *::before {
+  transition: none !important;
+}
+/* Keep this short: browsers ignore clicks during the animation */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol";
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 a {
   color: inherit;

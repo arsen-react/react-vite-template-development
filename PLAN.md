@@ -46,25 +46,31 @@ Goal: the starter pages show the patterns developers should copy.
 - [x] Remove `fs`, `path` and `@vitejs/plugin-react-refresh`.
 - [x] Move the Vite plugins to `devDependencies`.
 - [x] Remove `filterWarningsPlugin` from `vite.config.ts`.
-- [ ] Decide whether production builds should publish source maps. They are currently on.
+- [x] Do not publish source maps in production builds, so the original source code is not public.
 - [x] Upgrade all packages to their latest major versions (December 2026).
-- [ ] Upgrade TypeScript from 6 to 7 once `typescript-eslint` supports it.
+- [ ] Upgrade TypeScript from 6 to 7 once `typescript-eslint` supports it. Still blocked in December 2026: version 8.77.0 supports only TypeScript below 6.1.
 - [x] Restructure `src` and use the current patterns of each library.
 - [x] Agree on the folder structure and describe it in `STRUCTURE.md`.
 - [x] Keep only one lockfile: delete `package-lock.json` and use pnpm.
 - [x] Split packages by page, so a page's own components, such as the table, are downloaded only with that page.
-- [ ] Reduce the main file (about 710 kB, 230 kB gzipped), which is over the 500 kB warning limit. It is mostly Ant Design and React.
-- [ ] Stop pages from downloading features they do not use. All features are built into one file (about 229 kB, 78 kB gzipped), so the login page also downloads the posts code.
+- [x] Reduce the main file, which was 712 kB. `AdminLayout` now loads only when a page needs it, and React and the router have their own file, which stays cached when only app code changes. The largest file is now 350 kB.
+- [x] Stop pages from downloading features they do not use, with `sideEffects` in `package.json`.
 
 ## Phase 6: Team workflow
 
-- [ ] Add a Prettier config and a format script.
-- [ ] Add Vitest and React Testing Library with one example test.
-- [ ] Add a pre-commit hook that runs lint and formatting.
-- [ ] Add a CI workflow that runs type check, lint, tests and build.
+- [x] Add a Prettier config and a format script. It uses Prettier's default style.
+- [x] Add Vitest and React Testing Library with one example test: `src/features/auth/LoginForm.test.tsx`.
+- [x] Add a pre-commit hook that runs lint and formatting, with husky and lint-staged.
+- [x] Add a CI workflow that checks formatting, types and lint, and runs the tests and build: `.github/workflows/ci.yml`.
+- [ ] Import `.github/rulesets/main.json` in the GitHub settings, so a pull request cannot be merged until CI passes. The steps are in `README.md`.
+
+## Phase 7: Languages and themes
+
+- [x] Add translations with i18next: English, and German as an example.
+- [x] Add a dark theme with a short fade when switching. It follows the system setting until the user chooses.
+- [x] Show the sidebar and header on the home page too.
 
 ## Open decisions
 
 - Do projects need a state library (such as Zustand) or request caching (such as TanStack Query)? Neither is installed.
 - Is the admin layout part of every project, or an optional example?
-- Do projects need translations (i18n) or a dark theme from the start?
